@@ -1,0 +1,32 @@
+/* footer.css — minimal final signature only */
+.site-footer {
+  padding: 12px 0 28px;
+  font-family: var(--font-head);
+}
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.footer-rule {
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--purple-line) 0 8px,
+    transparent 8px 14px
+  );
+  opacity: 0.8;
+}
+.footer-credit {
+  text-align: center;
+  font-size: 19px;
+  color: var(--ink);
+}
+.footer-heart,
+.footer-credit svg {
+  width: 18px;
+  height: 18px;
+  vertical-align: -3px;
+  color: var(--purple-soft);
+  animation: heartbeat 1.6s ease-in-out infinite;
+}

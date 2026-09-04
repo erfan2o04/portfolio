@@ -1,0 +1,30 @@
+/* contact.css */
+.contact-section {
+  padding-bottom: 32px;
+}
+.contact-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.contact-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  padding: 14px 18px;
+  transition:
+    transform 0.12s steps(2),
+    border-color 0.12s steps(2);
+}
+.contact-link:hover {
+  transform: translate(-2px, -2px);
+  border-color: var(--purple-soft);
+  color: var(--purple-soft);
+}
+.contact-icon,
+.contact-link svg {
+  width: 24px;
+  height: 24px;
+  color: var(--purple-soft);
+}

@@ -1,0 +1,124 @@
+/* responsive.css — preserve desktop identity, only adapt */
+@media (max-width: 960px) {
+  .nav-links {
+    gap: 24px;
+  }
+  .nav-link {
+    font-size: 20px;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero-video {
+    height: 340px;
+    width: min(430px, 100%);
+  }
+  .skills-grid {
+    grid-template-columns: 1fr;
+  }
+  .projects-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .section {
+    padding: 48px 0;
+  }
+}
+@media (max-width: 720px) {
+  .header-wrap {
+    top: 8px;
+  }
+  .main-header {
+    padding: 10px 14px;
+  }
+  .nav-toggle {
+    display: block;
+  }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    background: #0d0a18;
+    border: 2px solid rgba(255, 255, 255, 0.85);
+    border-radius: 4px;
+    box-shadow: 4px 4px 0 #1c1033;
+    padding: 16px 10px;
+  }
+  .nav-links.open {
+    display: flex;
+  }
+  .nav-links li {
+    display: flex;
+    justify-content: center;
+  }
+  .nav-link {
+    font-size: 19px;
+    padding: 8px 4px;
+    width: auto;
+    text-align: center;
+  }
+  .nav-link::after {
+    left: 0;
+    right: 100%;
+  }
+  .nav-link:hover::after,
+  .nav-link.active::after {
+    right: 0;
+  }
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-links {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .skill {
+    font-size: 18px;
+  }
+  .dot {
+    width: 12px;
+    height: 12px;
+  }
+  /* mobile hero: video removed, centered intentional layout */
+  .hero-media,
+  .hero-video {
+    display: none;
+  }
+  .hero-grid {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+  }
+  .hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .typed-line {
+    text-align: center;
+    margin-left: 45px;
+    
+  }
+  .hero-btns {
+    justify-content: center;
+  }
+  .term-body {
+    font-size: 19px;
+  }
+  .terminal.is-popup {
+    width: 94vw;
+  }
+}
+@media (max-width: 480px) {
+  .hero-title {
+    font-size: 44px;
+  }
+  .site-wrap {
+    width: calc(100% - 24px);
+  }
+}

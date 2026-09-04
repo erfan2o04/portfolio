@@ -1,0 +1,70 @@
+/* projects.css */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+.project-card {
+  background: var(--panel2);
+  border: 2px solid var(--purple);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 4px 4px 0 #1c1033;
+  transition:
+    transform 0.14s steps(3),
+    box-shadow 0.14s steps(3),
+    border-color 0.14s steps(2);
+}
+.project-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--purple-soft);
+  box-shadow: 6px 6px 0 #2a1545;
+}
+.card-top {
+  height: 160px;
+  display: grid;
+  place-items: center;
+  border-bottom: 2px solid var(--purple);
+  background: #0a0716;
+  color: var(--purple);
+}
+.card-top img,
+.card-top svg {
+  width: 72px;
+  height: 72px;
+  color: var(--purple-soft);
+  transition: transform 0.14s steps(2);
+}
+.project-card:hover .card-top img,
+.project-card:hover .card-top svg {
+  transform: translateY(-4px);
+}
+.card-body {
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.card-title {
+  font-family: var(--font-head);
+  color: var(--purple-soft);
+  font-size: 21px;
+  font-weight: 400;
+}
+.card-sub {
+  font-size: 18px;
+  line-height: 1.45;
+  min-height: 2.6em;
+}
+.card-link {
+  margin-top: 4px;
+  font-family: var(--font-head);
+  color: var(--purple-soft);
+  font-size: 19px;
+}
+.card-link:hover {
+  color: #fff;
+  text-shadow: 2px 2px 0 var(--purple-dim);
+}

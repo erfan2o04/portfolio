@@ -1,0 +1,205 @@
+/* base.css — tokens, body, background layers, shared pixel primitives */
+:root {
+  --bg0: #040613;
+  --bg1: #15121d;
+  --panel: #0f0b1c;
+  --panel2: #0d0a18;
+  --purple: #a855f7;
+  --purple-soft: #b168ff;
+  --purple-bright: #c084fc;
+  --purple-dim: #7e22ce;
+  --purple-line: rgba(168, 85, 247, 0.55);
+  --ink: #ffffff;
+  --font-body: "pixelify", sans-serif;
+  --font-head: "bitcount", "pixelify", sans-serif;
+  --sp-xs: 8px;
+  --sp-s: 16px;
+  --sp-m: 24px;
+  --sp-l: 40px;
+  --sp-xl: 64px;
+  --wrap: 1180px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  overflow-x: hidden;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--ink);
+  background: linear-gradient(to top right, var(--bg1), var(--bg0)) fixed;
+  -webkit-font-smoothing: none;
+}
+
+::selection {
+  background: var(--purple);
+  color: #fff;
+}
+
+.site-wrap {
+  width: min(var(--wrap), calc(100% - 32px));
+  margin-inline: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  background: var(--purple);
+  color: #fff;
+  padding: 8px 14px;
+  border: 2px solid var(--purple);
+  border-radius: 4px;
+  z-index: 99;
+}
+.skip-link:focus {
+  left: 12px;
+}
+
+/* background atmosphere */
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.bg-stars {
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(
+      2px 2px at 12% 22%,
+      rgba(168, 85, 247, 0.5),
+      transparent 60%
+    ),
+    radial-gradient(
+      2px 2px at 68% 12%,
+      rgba(255, 255, 255, 0.45),
+      transparent 60%
+    ),
+    radial-gradient(
+      2px 2px at 84% 38%,
+      rgba(168, 85, 247, 0.35),
+      transparent 60%
+    ),
+    radial-gradient(
+      1px 1px at 32% 62%,
+      rgba(255, 255, 255, 0.35),
+      transparent 60%
+    ),
+    radial-gradient(
+      2px 2px at 48% 82%,
+      rgba(168, 85, 247, 0.3),
+      transparent 60%
+    ),
+    radial-gradient(
+      1px 1px at 90% 72%,
+      rgba(255, 255, 255, 0.3),
+      transparent 60%
+    );
+}
+.bg-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.5;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(168, 85, 247, 0.06) 0 1px,
+      transparent 1px 32px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(168, 85, 247, 0.06) 0 1px,
+      transparent 1px 32px
+    );
+}
+.bg-scanlines {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.22) 0 1px,
+    transparent 1px 4px
+  );
+}
+.bg-drift span {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--purple);
+  opacity: 0.35;
+  image-rendering: pixelated;
+  animation: drift 28s steps(12) infinite;
+}
+
+/* shared pixel primitives */
+.px-panel {
+  background: var(--panel);
+  border: 2px solid var(--purple-line);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 #1c1033;
+}
+
+.px-btn {
+  display: inline-block;
+  font-family: var(--font-head);
+  font-size: 20px;
+  color: var(--ink);
+  background: var(--panel2);
+  border: 2px solid var(--purple);
+  border-radius: 4px;
+  padding: 12px 20px;
+  box-shadow: 3px 3px 0 #1c1033;
+  transition:
+    transform 0.12s steps(2),
+    box-shadow 0.12s steps(2),
+    background 0.12s steps(2);
+}
+.px-btn:hover {
+  transform: translate(-2px, -2px);
+  background: #17102b;
+  box-shadow: 5px 5px 0 var(--purple-dim);
+}
+.px-btn:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 var(--purple-dim);
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--sp-xl) 0;
+  scroll-margin-top: 96px;
+}
+
+.code-label {
+  font-family: var(--font-head);
+  color: var(--purple-soft);
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+.section-label {
+  font-size: 26px;
+  margin-bottom: 16px;
+}
+
+img {
+  image-rendering: pixelated;
+}
+
+/* local Pixelarticons: inline SVGs inherit parent color (purple/white, never black) */
+svg {
+  fill: currentColor;
+  image-rendering: pixelated;
+  flex: none;
+}
+svg[hidden] {
+  display: none;
+}

@@ -1,0 +1,59 @@
+/* skills.css */
+.skills-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.skills-panel {
+  padding: 24px;
+}
+.skills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.skill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 20px;
+  padding: 6px 8px;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  transition:
+    background 0.12s steps(2),
+    border-color 0.12s steps(2);
+}
+.skill:hover {
+  background: #17102b;
+  border-color: var(--purple-line);
+}
+.skill:hover .dot.on {
+  background: var(--purple-bright);
+  border-color: var(--purple-bright);
+}
+.skill-name {
+  white-space: nowrap;
+}
+.dots {
+  display: inline-flex;
+  gap: 6px;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 2px solid var(--purple);
+  background: transparent;
+}
+.dot.on {
+  background: var(--purple);
+  border-color: var(--purple);
+  transform: scale(0.4);
+  opacity: 0;
+}
+.skills-panel.in-view .dot.on {
+  animation: pop 0.25s steps(2) forwards;
+}

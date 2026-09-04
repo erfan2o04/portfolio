@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Lutalica - web developer. cool ideas. clean code. good vibes."
+    />
+    <title>Lutalica_ - web developer</title>
+    <link rel="shortcut icon" href="./favicon.png" type="image/x-icon" />
+    <link rel="stylesheet" href="./css/reset.css" />
+    <link rel="stylesheet" href="./css/base.css" />
+    <link rel="stylesheet" href="./css/header.css" />
+    <link rel="stylesheet" href="./css/hero.css" />
+    <link rel="stylesheet" href="./css/skills.css" />
+    <link rel="stylesheet" href="./css/terminal.css" />
+    <link rel="stylesheet" href="./css/projects.css" />
+    <link rel="stylesheet" href="./css/contact.css" />
+    <link rel="stylesheet" href="./css/footer.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+    <link rel="stylesheet" href="./css/responsive.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#about">skip to content</a>
+
+    <div class="bg" aria-hidden="true">
+      <div class="bg-stars"></div>
+      <div class="bg-grid"></div>
+      <div class="bg-drift" id="bg-drift"></div>
+      <div class="bg-scanlines"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-wrap header-wrap">
+      <nav class="main-header" aria-label="Main navigation">
+        <a href="#about" class="logo" aria-label="Lutalica home"
+          >Lutalica<span class="logo-cursor" aria-hidden="true">_</span></a
+        >
+        <button
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+          aria-label="Toggle menu"
+        >
+          <img
+            class="nav-toggle-icon icon-menu"
+            src="./assets/icons/menu.svg"
+            alt=""
+            width="24"
+            height="24"
+          />
+          <img
+            class="nav-toggle-icon icon-close"
+            src="./assets/icons/close.svg"
+            alt=""
+            width="24"
+            height="24"
+            hidden
+          />
+        </button>
+        <ul id="nav-menu" class="nav-links">
+          <li>
+            <a href="#about" class="nav-link" data-section="about">About-me</a>
+          </li>
+          <li>
+            <a href="#projects" class="nav-link" data-section="projects"
+              >Projects</a
+            >
+          </li>
+          <li>
+            <a href="#contact" class="nav-link" data-section="contact"
+              >Contact</a
+            >
+          </li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero / About -->
+      <section
+        id="about"
+        class="section hero-section site-wrap"
+        aria-label="About me"
+      >
+        <div class="hero-grid">
+          <div class="hero-text reveal">
+            <p class="code-label">hello_world.md</p>
+            <h1 class="hero-title">
+              Hey, I&rsquo;m<br />
+              <span class="typed-line"
+                ><span id="typed-name">Lutalica</span
+                ><span class="typed-cursor" aria-hidden="true">_</span></span
+              >
+            </h1>
+            <p class="hero-sub">
+              I build for the web.<br />cool ideas. clean code. good vibes.
+            </p>
+            <div class="hero-btns">
+              <a href="#projects" class="px-btn">&gt; view-projects</a>
+              <a href="#skills" class="px-btn">&gt; about-me</a>
+            </div>
+          </div>
+          <div class="hero-media reveal">
+            <video
+              class="hero-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+              aria-label="Pixel art animation of a developer coding at night"
+            >
+              <source src="./assets/media/hero.webm" type="video/webm" />
+            </video>
+          </div>
+        </div>
+      </section>
+
+      <!-- Skills -->
+      <section id="skills" class="section site-wrap" aria-label="Skills">
+        <p class="code-label section-label">// skills.exe</p>
+        <div class="skills-grid">
+          <div class="px-panel skills-panel reveal">
+            <ul class="skills-list" id="skills-list">
+              <li class="skill" data-level="7">
+                <span class="skill-name">HTML / CSS</span
+                ><span class="dots" aria-label="7 out of 8"></span>
+              </li>
+              <li class="skill" data-level="4">
+                <span class="skill-name">JavaScript</span
+                ><span class="dots" aria-label="4 out of 8"></span>
+              </li>
+              <li class="skill" data-level="3">
+                <span class="skill-name">Python</span
+                ><span class="dots" aria-label="3 out of 8"></span>
+              </li>
+              <li class="skill" data-level="5">
+                <span class="skill-name">UI / UX Design</span
+                ><span class="dots" aria-label="5 out of 8"></span>
+              </li>
+              <li class="skill" data-level="5">
+                <span class="skill-name">Figma</span
+                ><span class="dots" aria-label="5 out of 8"></span>
+              </li>
+              <li class="skill" data-level="6">
+                <span class="skill-name">Linux</span
+                ><span class="dots" aria-label="6 out of 8"></span>
+              </li>
+            </ul>
+          </div>
+
+          <div
+            class="terminal px-panel reveal"
+            id="terminal"
+            role="region"
+            aria-label="Retro terminal"
+          >
+            <div class="term-bar">
+              <span class="term-title" id="term-title" aria-hidden="true"
+                >&gt; lutalica.sh</span
+              >
+              <div class="term-btns">
+                <button
+                  type="button"
+                  class="term-btn"
+                  data-act="min"
+                  aria-label="Minimize terminal"
+                >
+                  <img
+                    src="./assets/icons/minus.svg"
+                    alt=""
+                    width="16"
+                    height="16"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="term-btn"
+                  data-act="max"
+                  aria-label="Maximize terminal"
+                >
+                  <img
+                    src="./assets/icons/expand.svg"
+                    alt=""
+                    width="16"
+                    height="16"
+                  />
+                </button>
+                <button
+                  type="button"
+                  class="term-btn term-close"
+                  data-act="close"
+                  aria-label="Close terminal"
+                >
+                  <img
+                    src="./assets/icons/close.svg"
+                    alt=""
+                    width="16"
+                    height="16"
+                  />
+                </button>
+              </div>
+            </div>
+            <div class="term-body" id="term-body" aria-live="polite">
+              <p><span class="prompt">Ubuntu@lutalica:~$</span> whoami</p>
+              <p>Lutalica</p>
+              <p>currently</p>
+              <p>building cool stuff</p>
+              <p>and learning everyday</p>
+              <p>
+                <span class="prompt">Ubuntu@lutalica:~$</span>
+                <span class="term-cursor" aria-hidden="true"></span>
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="term-reopen px-panel"
+            id="term-reopen"
+            hidden
+          >
+            <img
+              src="./assets/icons/terminal.svg"
+              alt=""
+              width="24"
+              height="24"
+            />
+            <span>&gt; terminal</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Projects -->
+      <section id="projects" class="section site-wrap" aria-label="Projects">
+        <p class="code-label section-label">// projects.py</p>
+        <div class="projects-grid" id="projects-grid"></div>
+      </section>
+
+      <!-- Contact -->
+      <section
+        id="contact"
+        class="section site-wrap contact-section"
+        aria-label="Contact"
+      >
+        <p class="code-label section-label">// let&rsquo;s_connect.txt</p>
+        <div class="contact-links reveal">
+          <a
+            class="contact-link px-panel"
+            href="https://t.me/erfan2o04"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              class="contact-icon"
+              src="./assets/icons/telegram-solid.svg"
+              alt=""
+              width="24"
+              height="24"
+            />
+            <span>t.me/erfan2o04</span>
+          </a>
+          <a
+            class="contact-link px-panel"
+            href="https://github.com/erfan2o04"
+            target="_blank"
+            rel="noopener"
+          >
+            <img
+              class="contact-icon"
+              src="./assets/icons/github.svg"
+              alt=""
+              width="24"
+              height="24"
+            />
+            <span>github.com/erfan2o04</span>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="site-wrap footer-inner">
+        <div class="footer-rule" aria-hidden="true"></div>
+        <p class="footer-credit">
+          &copy; crafted with
+          <img
+            class="footer-heart"
+            src="./assets/icons/heart.svg"
+            alt="love"
+            width="18"
+            height="18"
+          />
+          by lutalica
+        </p>
+        <div class="footer-rule" aria-hidden="true"></div>
+      </div>
+    </footer>
+
+    <div class="term-overlay" id="term-overlay" hidden></div>
+
+    <script src="./js/projects.js"></script>
+    <script src="./js/project-card.js"></script>
+    <script src="./js/icons.js"></script>
+    <script src="./js/navigation.js"></script>
+    <script src="./js/typing.js"></script>
+    <script src="./js/terminal.js"></script>
+    <script src="./js/animations.js"></script>
+    <script src="./js/main.js"></script>
+  </body>
+</html>

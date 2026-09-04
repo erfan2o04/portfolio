@@ -1,0 +1,129 @@
+/* terminal.css — real Linux window: minimize tab, popup, close/reopen */
+.terminal {
+  overflow: hidden;
+}
+.term-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  background: #8e5cc6;
+  padding: 6px 8px;
+  border-bottom: 2px solid #1c1033;
+}
+.term-title {
+  font-family: var(--font-head);
+  font-size: 15px;
+  color: #fff;
+  opacity: 0.9;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.term-btns {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.term-btn {
+  width: 30px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  background: #4c3770;
+  border: 2px solid rgba(0, 0, 0, 0.45);
+  border-radius: 2px;
+  cursor: pointer;
+  padding: 0;
+  line-height: 0;
+  color: #fff;
+  transition:
+    transform 0.1s steps(2),
+    background 0.1s steps(2);
+}
+.term-btn img,
+.term-btn svg {
+  width: 16px;
+  height: 16px;
+  color: inherit;
+}
+.term-btn:hover {
+  background: #6b4d9e;
+  transform: translateY(-1px);
+}
+.term-close {
+  background: #c14b5a;
+}
+.term-close:hover {
+  background: #e05a6b;
+}
+.term-body {
+  padding: 18px 20px 20px;
+  font-size: 22px;
+  line-height: 1.6;
+  min-height: 252px;
+}
+.term-body .prompt {
+  color: var(--purple-soft);
+}
+.term-cursor {
+  display: inline-block;
+  width: 11px;
+  height: 20px;
+  background: var(--purple);
+  vertical-align: -3px;
+  animation: blink 1s steps(1) infinite;
+}
+
+/* minimized: collapse body, keep purple tab */
+.terminal.is-minimized .term-body {
+  display: none;
+}
+.terminal.is-minimized {
+  align-self: start;
+}
+
+/* closed: hidden, reopen button takes its grid cell */
+.term-reopen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-head);
+  font-size: 19px;
+  color: var(--purple-soft);
+  padding: 16px;
+  cursor: pointer;
+  align-self: start;
+}
+.term-reopen[hidden] {
+  display: none;
+}
+.term-reopen img,
+.term-reopen svg {
+  width: 24px;
+  height: 24px;
+  color: inherit;
+}
+.term-reopen:hover {
+  border-color: var(--purple-soft);
+  transform: translate(-2px, -2px);
+}
+
+/* maximize popup */
+.term-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(4, 6, 19, 0.72);
+}
+.term-overlay[hidden] {
+  display: none;
+}
+.terminal.is-popup {
+  width: min(720px, 92vw);
+  max-height: 84vh;
+  overflow: auto;
+}
